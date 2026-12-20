@@ -41,7 +41,7 @@ export default function VelocityPreview() {
           allow="autoplay"
           allowFullScreen
           loading="lazy"
-          className="block h-[520px] w-full border-y border-slate-700 bg-[#101820] sm:h-[640px]"
+          className="block h-130 w-full border-y border-slate-700 bg-[#101820] sm:h-160"
         />
 
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 px-5 py-4 text-xs text-slate-400 sm:px-7">

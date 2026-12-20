@@ -114,7 +114,7 @@ function JournalEntryCard({
       style={{ backfaceVisibility: "hidden" }}
       className="col-start-1 row-start-1 relative rounded-3xl border border-slate-700 bg-slate-950/90 p-1 shadow-xl shadow-black/20"
     >
-      <div className="flex min-h-[34rem] flex-col rounded-[1.35rem] bg-slate-900 px-7 py-8 text-slate-100 sm:min-h-[40rem] sm:px-12 sm:py-11 lg:px-16">
+      <div className="flex min-h-136 flex-col rounded-[1.35rem] bg-slate-900 px-7 py-8 text-slate-100 sm:min-h-160 sm:px-12 sm:py-11 lg:px-16">
         <div className="flex items-center justify-between gap-4 border-b border-slate-700 pb-5">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">
             Journal / Field Notes
@@ -132,7 +132,7 @@ function JournalEntryCard({
           {entry.tags.map((tag) => (
             <span
               key={tag}
-              className="rounded-full border border-slate-700 bg-slate-800/70 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-slate-300"
+              className="rounded-full border border-slate-700 bg-slate-800/70 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-widest text-slate-300"
             >
               {tag}
             </span>
