@@ -196,7 +196,7 @@ export default function Home() {
   const revealStyle = (delayMs: number) => ({ transitionDelay: `${delayMs}ms` });
 
   return (
-    <div className="min-h-[calc(100dvh-160px)] text-white relative overflow-hidden">
+    <div className="relative flex flex-1 flex-col overflow-hidden text-white">
       <canvas
         ref={canvasRef}
         aria-hidden="true"
@@ -205,7 +205,7 @@ export default function Home() {
 
       <NotificationCenter />
 
-      <main className="relative flex min-h-[calc(100dvh-160px)] w-full items-center justify-center">
+      <main className="relative flex flex-1 w-full items-center justify-center">
         <section className="mx-auto flex w-full max-w-5xl flex-col items-center justify-center px-4 py-10 text-center sm:px-6 sm:py-0 lg:px-8">
           {/* Eyebrow + literal compass needle */}
           <div
