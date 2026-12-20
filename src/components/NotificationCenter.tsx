@@ -169,7 +169,7 @@ export default function NotificationCenter() {
   const Icon = notification?.icon;
 
   return (
-    <div className="pointer-events-none absolute top-3 right-3 z-30 sm:top-6 sm:right-6">
+    <div className="pointer-events-none absolute top-3 right-3 z-30 hidden md:block sm:top-6 sm:right-6">
       <AnimatePresence>
         {notification && Icon && (
           <motion.div
