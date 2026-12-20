@@ -1,12 +1,13 @@
 // app/blog/page.tsx
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   AnimatePresence,
   motion,
   useReducedMotion,
 } from "framer-motion";
+import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import { SiMedium } from "react-icons/si";
 import PageHeader from "@/components/PageHeader";
 
@@ -22,6 +23,20 @@ type JournalEntry = {
 
 const journalEntries: JournalEntry[] = [
   {
+    id: "distributed-search",
+    date: "November 12, 2026",
+    title: "Building Search Across a Distributed Data Pipeline",
+    excerpt:
+      "Separating ingestion, indexing, ranking and serving made the distributed search engine easier to scale and verify.",
+    remainder:
+      "HDFS stores versioned documents, Spark builds the inverted index and distributed PageRank, Iceberg manages incremental updates, and FastAPI serves prepared Parquet data through a React interface.",
+    tags: ["Distributed Systems", "Spark", "HDFS", "Iceberg", "Search"],
+    link: {
+      label: "View Distributed Search Engine",
+      url: "https://github.com/krista9669/distributed-search-engine",
+    },
+  },
+  {
     id: "repository-forensics",
     date: "October 19, 2026",
     title: "Repository History as a Multi-Database System",
@@ -35,19 +50,6 @@ const journalEntries: JournalEntry[] = [
       url: "https://github.com/krista9669/git-repository-forensics",
     },
   },
-  {
-    id: "distributed-search",
-    date: "November 12, 2026",
-    title: "Building Search Across a Distributed Data Pipeline",
-    excerpt: "Separating ingestion, indexing, ranking and serving made the distributed search engine easier to scale and verify.",
-    remainder:
-      "HDFS stores versioned documents, Spark builds the inverted index and distributed PageRank, Iceberg manages incremental updates, and FastAPI serves prepared Parquet data through a React interface.",
-    tags: ["Distributed Systems", "Spark", "HDFS", "Iceberg", "Search"],
-    link: {
-      label: "View Distributed Search Engine",
-      url: "https://github.com/krista9669/distributed-search-engine",
-    },
-  },
 ];
 
 function getReadTime(entry: JournalEntry) {
@@ -58,222 +60,221 @@ function getReadTime(entry: JournalEntry) {
   return Math.max(1, Math.ceil(wordCount / 200));
 }
 
-function ChevronIcon({ open }: { open: boolean }) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={`h-4 w-4 shrink-0 transition-transform duration-300 ${
-        open ? "rotate-180" : "rotate-0"
-      }`}
-    >
-      <path d="m6 9 6 6 6-6" />
-    </svg>
-  );
-}
+const pageFlipVariants = {
+  center: (direction: number) => ({
+    opacity: 1,
+    rotateY: 0,
+    transformOrigin: direction > 0 ? "left center" : "right center",
+    zIndex: 0,
+  }),
+  exit: (direction: number) => ({
+    opacity: 0,
+    rotateY: direction > 0 ? -95 : 95,
+    transformOrigin: direction > 0 ? "left center" : "right center",
+    zIndex: 2,
+  }),
+};
 
-function LinkIcon() {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="h-3.5 w-3.5"
-    >
-      <path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07l-1.5 1.5" />
-      <path d="M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 0 0 7.07 7.07l1.5-1.5" />
-    </svg>
-  );
-}
-
-function CheckIcon() {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="h-3.5 w-3.5"
-    >
-      <path d="M20 6 9 17l-5-5" />
-    </svg>
-  );
-}
-
-function CopyLinkButton({ entryId }: { entryId: string }) {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopy = async () => {
-    try {
-      const url = `${window.location.origin}${window.location.pathname}#${entryId}`;
-      await navigator.clipboard.writeText(url);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
-      console.error("Copy failed:", err);
-    }
-  };
-
-  return (
-    <div className="relative inline-flex">
-      <button
-        type="button"
-        onClick={handleCopy}
-        aria-label="Copy link to this entry"
-        className="inline-flex items-center gap-1.5 rounded-full border border-slate-700 bg-slate-800/60 px-2.5 py-1 text-[11px] font-medium text-slate-400 transition hover:border-cyan-400/40 hover:text-cyan-300"
-      >
-        <AnimatePresence mode="wait" initial={false}>
-          {copied ? (
-            <motion.span
-              key="check"
-              initial={{ opacity: 0, scale: 0.6 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.6 }}
-              transition={{ duration: 0.15 }}
-              className="inline-flex"
-            >
-              <CheckIcon />
-            </motion.span>
-          ) : (
-            <motion.span
-              key="link"
-              initial={{ opacity: 0, scale: 0.6 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.6 }}
-              transition={{ duration: 0.15 }}
-              className="inline-flex"
-            >
-              <LinkIcon />
-            </motion.span>
-          )}
-        </AnimatePresence>
-        {copied ? "Copied" : "Copy link"}
-      </button>
-    </div>
-  );
-}
-
-function JournalArticle({
+function JournalEntryCard({
   entry,
   index,
+  direction,
 }: {
   entry: JournalEntry;
   index: number;
+  direction: number;
 }) {
   const prefersReducedMotion = useReducedMotion();
-  const [isExpanded, setIsExpanded] = useState(false);
   const readTime = getReadTime(entry);
 
   return (
     <motion.article
       id={entry.id}
-      initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.3 }}
-      transition={{ duration: 0.5, delay: index * 0.08, ease: "easeOut" }}
-      className="rounded-[1.75rem] border border-slate-700 bg-slate-900/80 p-5 sm:p-6 transition-colors hover:border-cyan-400/40 hover:bg-slate-900/95"
+      aria-label={`Journal entry ${index + 1}: ${entry.title}`}
+      custom={direction}
+      variants={pageFlipVariants}
+      initial={false}
+      animate="center"
+      exit={prefersReducedMotion ? { opacity: 0 } : "exit"}
+      transition={{ duration: prefersReducedMotion ? 0.15 : 0.55, ease: "easeInOut" }}
+      style={{ backfaceVisibility: "hidden" }}
+      className="col-start-1 row-start-1 relative rounded-3xl border border-slate-700 bg-slate-950/90 p-1 shadow-xl shadow-black/20"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-2.5">
-          <time className="text-[10px] sm:text-xs uppercase tracking-[0.3em] text-cyan-300/80">
+      <div className="flex min-h-136 flex-col rounded-[1.35rem] bg-slate-900 px-7 py-8 text-slate-100 sm:min-h-160 sm:px-12 sm:py-11 lg:px-16">
+        <div className="flex items-center justify-between gap-4 border-b border-slate-700 pb-5">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">
+            Journal
+          </p>
+          <time className="text-xs font-medium uppercase tracking-[0.14em] text-slate-400 sm:text-sm">
             {entry.date}
           </time>
-          <span className="text-slate-600">·</span>
-          <span className="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-slate-500">
-            {readTime} min read
-          </span>
         </div>
-        <CopyLinkButton entryId={entry.id} />
-      </div>
 
-      <h2 className="mt-2.5 text-lg sm:text-xl font-semibold text-white">
-        {entry.title}
-      </h2>
+        <h2 className="mt-8 text-xl font-semibold leading-tight tracking-tight text-white sm:mt-10 sm:text-2xl">
+          {entry.title}
+        </h2>
 
-      <div className="mt-2.5 flex flex-wrap gap-1.5">
-        {entry.tags.map((tag) => (
-          <span
-            key={tag}
-            className="rounded-full bg-cyan-500/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.15em] text-cyan-200"
+        <div className="mt-6 flex flex-wrap gap-2">
+          {entry.tags.map((tag) => (
+            <span
+              key={tag}
+              className="rounded-full border border-slate-700 bg-slate-800/70 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-widest text-slate-300"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+
+        <p className="mt-8 border-l-2 border-cyan-400/70 pl-5 text-sm leading-6 text-slate-200 sm:mt-10 sm:text-base sm:leading-7">
+          {entry.excerpt}
+        </p>
+
+        <div className="mt-8 border-t border-slate-700 pt-7 sm:mt-10">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">
+            Project notes
+          </p>
+          <p className="mt-4 text-sm leading-6 text-slate-300 sm:text-base sm:leading-7">
+            {entry.remainder}
+          </p>
+        </div>
+
+        {entry.link && (
+          <a
+            href={entry.link.url}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 underline decoration-cyan-400/40 underline-offset-4 transition hover:text-cyan-200 sm:text-base"
           >
-            {tag}
-          </span>
-        ))}
-      </div>
-
-      <p className="mt-3 text-sm sm:text-base leading-6 sm:leading-7 text-slate-300">
-        {entry.excerpt}
-      </p>
-
-      <AnimatePresence initial={false}>
-        {isExpanded && (
-          <motion.div
-            key="remainder"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: prefersReducedMotion ? 0.1 : 0.35, ease: "easeInOut" }}
-            className="overflow-hidden"
-          >
-            <p className="pt-2.5 text-sm sm:text-base leading-6 sm:leading-7 text-slate-300">
-              {entry.remainder}
-            </p>
-            {entry.link && (
-              <a
-                href={entry.link.url}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-3 inline-flex items-center gap-2 text-sm text-cyan-200 transition hover:text-cyan-300"
-              >
-                {entry.link.label}
-              </a>
-            )}
-          </motion.div>
+            {entry.link.label}
+            <ExternalLink aria-hidden="true" size={17} />
+          </a>
         )}
-      </AnimatePresence>
 
-      <button
-        onClick={() => setIsExpanded((prev) => !prev)}
-        aria-expanded={isExpanded}
-        className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-slate-400 transition hover:text-cyan-200"
-      >
-        {isExpanded ? "Read less" : "Read more"}
-        <ChevronIcon open={isExpanded} />
-      </button>
+        <div className="mt-auto flex items-center justify-between gap-3 border-t border-slate-700 pt-6 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
+          <span>Entry {String(index + 1).padStart(2, "0")}</span>
+          <span>{readTime} min read</span>
+        </div>
+      </div>
     </motion.article>
   );
 }
 
 export default function JournalPage() {
   const prefersReducedMotion = useReducedMotion();
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [flipDirection, setFlipDirection] = useState(1);
+  const currentEntry = journalEntries[currentIndex];
+
+  const navigateEntry = useCallback((index: number) => {
+    const nextIndex = Math.max(0, Math.min(index, journalEntries.length - 1));
+    const nextEntry = journalEntries[nextIndex];
+    setFlipDirection(nextIndex >= currentIndex ? 1 : -1);
+    setCurrentIndex(nextIndex);
+    window.history.replaceState(
+      null,
+      "",
+      `${window.location.pathname}#${nextEntry.id}`
+    );
+  }, [currentIndex]);
+
+  useEffect(() => {
+    const selectEntryFromHash = () => {
+      const entryId = decodeURIComponent(window.location.hash.slice(1));
+      const entryIndex = journalEntries.findIndex(
+        (entry) => entry.id === entryId
+      );
+      if (entryIndex >= 0) setCurrentIndex(entryIndex);
+    };
+
+    const frame = requestAnimationFrame(selectEntryFromHash);
+    window.addEventListener("hashchange", selectEntryFromHash);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", selectEntryFromHash);
+    };
+  }, []);
+
+  useEffect(() => {
+    const handleArrowKeys = (event: KeyboardEvent) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+        return;
+      }
+
+      const target = event.target;
+      if (
+        target instanceof HTMLElement &&
+        target.closest("input, select, textarea, [contenteditable='true']")
+      ) {
+        return;
+      }
+
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        navigateEntry(currentIndex - 1);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        navigateEntry(currentIndex + 1);
+      }
+    };
+
+    window.addEventListener("keydown", handleArrowKeys);
+    return () => window.removeEventListener("keydown", handleArrowKeys);
+  }, [currentIndex, navigateEntry]);
 
   return (
-    <div className="min-h-screen text-white">
+    <div className="min-h-screen font-sans text-white">
       <main className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
         <section className="rounded-4xl border border-slate-700 bg-slate-950/85 p-6 sm:p-8 shadow-2xl shadow-cyan-500/10 ring-1 ring-slate-700/60">
           <PageHeader
             className="mb-6 sm:mb-8"
             eyebrow="Blog"
             title="Journal"
-            description="Research logs and progress notes for my latest quests."
+            description="Project notes, discoveries, and things I’ve learned along the way."
           />
 
-          <div className="space-y-4 sm:space-y-5">
-            {journalEntries.map((entry, index) => (
-              <JournalArticle key={entry.id} entry={entry} index={index} />
-            ))}
+          <div className="mx-auto max-w-4xl">
+            <div style={{ perspective: 1600 }}>
+              <div className="grid">
+                <AnimatePresence
+                  mode="sync"
+                  initial={false}
+                  custom={flipDirection}
+                >
+                  <JournalEntryCard
+                    key={currentEntry.id}
+                    entry={currentEntry}
+                    index={currentIndex}
+                    direction={flipDirection}
+                  />
+                </AnimatePresence>
+              </div>
+            </div>
+
+            <nav
+              aria-label="Journal page navigation"
+              className="mt-5 flex items-center justify-center gap-4"
+            >
+              <button
+                type="button"
+                onClick={() => navigateEntry(currentIndex - 1)}
+                disabled={currentIndex === 0}
+                aria-label="Go to newer journal entry"
+                aria-keyshortcuts="ArrowLeft"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-700 bg-slate-900/80 text-slate-200 transition hover:border-cyan-400/50 hover:text-cyan-200 disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <ArrowLeft aria-hidden="true" size={16} />
+              </button>
+              <button
+                type="button"
+                onClick={() => navigateEntry(currentIndex + 1)}
+                disabled={currentIndex === journalEntries.length - 1}
+                aria-label="Go to older journal entry"
+                aria-keyshortcuts="ArrowRight"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-700 bg-slate-900/80 text-slate-200 transition hover:border-cyan-400/50 hover:text-cyan-200 disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <ArrowRight aria-hidden="true" size={16} />
+              </button>
+            </nav>
           </div>
 
           <motion.div
