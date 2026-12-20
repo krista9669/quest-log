@@ -9,23 +9,15 @@ The portfolio treats every project, experiment and lesson as another quest compl
 ## Live Website
 
 **Portfolio:** https://quest-log-krishitha.vercel.app/
-**Version:** 1.0.2
-
----
-
-## Preview
-
-<img width="500" height="250" alt="image" src="https://github.com/user-attachments/assets/8206fd1d-c5cc-41c7-993f-2ca704256d26" />
-
 
 ---
 
 ## Features
 
 - Interactive terminal-inspired landing page
-- Playable Velocity 3D racing game embedded on the home page
+- Playable Velocity 3D racing game embedded on the Projects page
 - Real-time notification center
-- Project showcase with detailed descriptions, including a Big Data & Data Engineering section
+- Project gallery featuring the six projects pinned on GitHub
 - Developer journal documenting experiments and learning
 - About page highlighting my journey and interests
 - Contact links at the end of the About page
@@ -53,16 +45,16 @@ The portfolio treats every project, experiment and lesson as another quest compl
 ```text
 quest-log/
 ├── games/
-│   └── velocity/          # Velocity game source
+│   └── velocity/                    # Velocity game source
 ├── public/
-│   └── velocity/          # Generated game build (gitignored)
+│   └── velocity/                    # Generated game build (gitignored)
 │
 ├── src/
 │   ├── app/
-│   │   ├── about/
-│   │   ├── api/
-│   │   ├── journal/
-│   │   ├── projects/
+│   │   ├── about/page.tsx
+│   │   ├── api/send-email/route.ts
+│   │   ├── journal/page.tsx
+│   │   ├── projects/page.tsx
 │   │   ├── favicon.ico
 │   │   ├── globals.css
 │   │   ├── layout.tsx
@@ -70,12 +62,13 @@ quest-log/
 │   │
 │   └── components/
 │       ├── ContactForm.tsx
-│       ├── DataEngineeringSection.tsx
 │       ├── Footer.tsx
 │       ├── NavBar.tsx
 │       ├── NotificationCenter.tsx
 │       ├── PageHeader.tsx
-│       └── Terminal.tsx
+│       ├── ScrollProgressBar.tsx
+│       ├── Terminal.tsx
+│       └── VelocityPreview.tsx
 │
 ├── package.json
 ├── tsconfig.json
@@ -116,7 +109,7 @@ Open
 http://localhost:3000
 ```
 
-The development and production scripts build Velocity into `public/velocity` automatically. On the home page, scroll to the embedded game, choose a car and circuit, then use **W/A/S/D**, the arrow keys, and **Space** to drive and drift.
+The development and production scripts build Velocity into `public/velocity` automatically. On the Projects page, scroll to the embedded game, choose a car and circuit, then use **W/A/S/D**, the arrow keys, and **Space** to drive and drift.
 
 Use the links in the About page’s **Get in touch** section to reach me by email, GitHub, or LinkedIn.
 
