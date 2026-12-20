@@ -11,6 +11,7 @@ import {
   useTransform,
 } from "framer-motion";
 import PageHeader from "@/components/PageHeader";
+import VelocityPreview from "@/components/VelocityPreview";
 
 const projects = [
   {
@@ -215,7 +216,9 @@ export default function ProjectsPage() {
             ))}
           </div>
         </section>
+
       </main>
+      <VelocityPreview />
     </div>
   );
 }

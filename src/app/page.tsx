@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import Terminal from "@/components/Terminal";
 import NotificationCenter from "@/components/NotificationCenter";
-import VelocityPreview from "@/components/VelocityPreview";
 
 const AVAILABLE_FOR_WORK = true;
 
@@ -304,7 +303,6 @@ export default function Home() {
             <span className="text-slate-300">{clock || "--:--"} IST</span>
           </div>
         </section>
-        <VelocityPreview />
       </main>
 
       {/* Konami code reward: detective badge unlock */}
