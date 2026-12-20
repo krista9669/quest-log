@@ -16,8 +16,7 @@ import VelocityPreview from "@/components/VelocityPreview";
 const projects = [
   {
     name: "git-repository-forensics",
-    description:
-      "A database-driven Git repository intelligence platform for change coupling, developer activity, code hotspots, ownership analysis and reviewer recommendations.",
+    description: "A database-driven platform for Git repository analysis, change coupling, developer activity, hotspot detection and reviewer recommendations.",
     tags: ["TypeScript", "PostgreSQL", "Neo4j", "Redis", "Next.js"],
     url: "https://github.com/krista9669/git-repository-forensics",
   },
@@ -30,29 +29,25 @@ const projects = [
   },
   {
     name: "velocity",
-    description:
-      "A 3D low-poly browser racing game with custom vehicles, arcade physics, drifting, dynamic cameras, race timing and procedural circuits.",
+    description: "A 3D low-poly browser racing game with custom vehicles, arcade physics, drifting, dynamic cameras, race timing and procedural circuits.",
     tags: ["JavaScript", "Three.js", "Vite", "Web Audio"],
     url: "https://github.com/krista9669/velocity",
   },
   {
     name: "Electronics Store Inventory Management System",
-    description:
-      "A team software engineering project for inventory management, reporting, dashboards, authentication, security and automated testing.",
+    description: "A team software engineering project for inventory management, reporting, dashboards, authentication, security and automated testing.",
     tags: ["Python", "Software Engineering", "Inventory", "Testing"],
     url: "https://github.com/krista9669/Electronics-Store-Inventory-Management-System",
   },
   {
     name: "distributed-search-engine",
-    description:
-      "A four-node distributed search system using HDFS, Spark, Iceberg and a FastAPI/React serving tier with BM25 and PageRank ranking.",
+    description: "A four-node distributed search system using HDFS, Spark, Iceberg and a FastAPI/React serving tier with BM25 and PageRank ranking.",
     tags: ["Python", "Spark", "HDFS", "Iceberg", "FastAPI", "React"],
     url: "https://github.com/krista9669/distributed-search-engine",
   },
   {
     name: "quest-log",
-    description:
-      "A collection of projects, experiences and side quests, built as an interactive Next.js portfolio for documenting what I learn and create.",
+    description: "An interactive Next.js portfolio for documenting projects, experiences and side quests.",
     tags: ["TypeScript", "Next.js", "React", "Tailwind CSS"],
     url: "https://github.com/krista9669/quest-log",
   },

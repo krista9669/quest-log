@@ -1,8 +1,7 @@
 // app/about/page.tsx
 "use client";
 
-import { useEffect, useState } from "react";
-import { useReducedMotion } from "framer-motion";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import PageHeader from "@/components/PageHeader";
 import { ChevronDown, ExternalLink } from "lucide-react";
 import { FaJava } from "react-icons/fa";
@@ -249,6 +248,21 @@ const FUN_FACT =
 
 const TYPEWRITER_TEXT = "Hi, I'm Krishitha";
 const CONTACT_EMAIL = "krishithaaaa@gmail.com";
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+
+function subscribeToReducedMotion(onChange: () => void) {
+  const mediaQuery = window.matchMedia(REDUCED_MOTION_QUERY);
+  mediaQuery.addEventListener("change", onChange);
+  return () => mediaQuery.removeEventListener("change", onChange);
+}
+
+function getReducedMotionPreference() {
+  return window.matchMedia(REDUCED_MOTION_QUERY).matches;
+}
+
+function getServerReducedMotionPreference() {
+  return false;
+}
 
 function useTypewriter(text: string, enabled: boolean, speedMs = 55) {
   const [displayed, setDisplayed] = useState("");
@@ -286,7 +300,11 @@ function useTypewriter(text: string, enabled: boolean, speedMs = 55) {
 
 export default function AboutPage() {
   const [mounted, setMounted] = useState(false);
-  const reducedMotion = useReducedMotion() ?? false;
+  const reducedMotion = useSyncExternalStore(
+    subscribeToReducedMotion,
+    getReducedMotionPreference,
+    getServerReducedMotionPreference
+  );
   const [showFunFact, setShowFunFact] = useState(false);
   const [activeCategory, setActiveCategory] = useState("All");
   const [activeSkill, setActiveSkill] = useState<string | null>(null);
