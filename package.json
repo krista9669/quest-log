@@ -2,11 +2,18 @@
   "name": "quest-log",
   "version": "0.1.0",
   "private": true,
+  "workspaces": [
+    "games/velocity"
+  ],
   "scripts": {
+    "predev": "npm run velocity:build",
     "dev": "next dev",
+    "prebuild": "npm run velocity:build",
     "build": "next build",
+    "prestart": "npm run velocity:build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "velocity:build": "npm run build --workspace=velocity"
   },
   "dependencies": {
     "@sendgrid/mail": "^8.1.6",

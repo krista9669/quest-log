@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "framer-motion";
 
 type Output =
   | { kind: "text"; lines: string[] }
@@ -33,19 +34,18 @@ const COMMAND_OUTPUT: Record<string, Output> = {
     lines: [
       "Currently working on",
       "• Open source contributions",
-      "• Learning diffusion models",
       "• Building personal projects",
     ],
   },
   projects: {
     kind: "text",
     lines: [
+      "✓ git-repository-forensics",
       "✓ pose-to-cloth-prediction",
+      "✓ velocity",
+      "✓ Electronics Store Inventory",
+      "✓ distributed-search-engine",
       "✓ Quest-Log",
-      "✓ OpenCV Vision Pipeline",
-      "✓ F1 Analytics",
-      "✓ CardioTwin",
-      "✓ Electronics Store Inventory Management System",
     ],
   },
   contact: {
@@ -94,7 +94,7 @@ function OutputLine({ output, index }: { output: Output; index: number }) {
 type Block = { id: number; command: string; output: Output };
 
 export default function Terminal() {
-  const [reducedMotion, setReducedMotion] = useState(false);
+  const reducedMotion = useReducedMotion() ?? false;
   const [blocks, setBlocks] = useState<Block[]>([]);
   const [liveCommand, setLiveCommand] = useState<string | null>(null);
   const [liveOutput, setLiveOutput] = useState<Output | null>(null);
@@ -109,16 +109,9 @@ export default function Terminal() {
   const nextId = useRef(0);
 
   useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReducedMotion(mq.matches);
-    const handler = () => setReducedMotion(mq.matches);
-    mq.addEventListener("change", handler);
-    return () => mq.removeEventListener("change", handler);
-  }, []);
-
-  useEffect(() => {
+    const scheduledTimeouts = timeouts.current;
     return () => {
-      timeouts.current.forEach(clearTimeout);
+      scheduledTimeouts.forEach(clearTimeout);
     };
   }, []);
 

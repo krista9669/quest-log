@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Footer from "@/components/Footer";
 import NavBar from "@/components/NavBar";
+import ScrollProgressBar from "@/components/ScrollProgressBar";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -16,7 +17,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Krishitha - Personal Portfolio",
-  description: "My Personal Portfolio featuring projects, about info and contact details.",
+  description: "Portfolio for Krishitha's pinned projects across AI, distributed systems, repository analytics and 3D web development.",
 };
 
 export default function RootLayout({
@@ -30,6 +31,7 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col text-white">
+        <ScrollProgressBar />
         <NavBar />
         <main className="flex-1">{children}</main>
         <Footer />

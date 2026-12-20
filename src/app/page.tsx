@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "framer-motion";
 import Terminal from "@/components/Terminal";
 import NotificationCenter from "@/components/NotificationCenter";
+import VelocityPreview from "@/components/VelocityPreview";
 
 const AVAILABLE_FOR_WORK = true;
 
@@ -15,7 +17,7 @@ const KONAMI_SEQUENCE = [
 
 export default function Home() {
   const [needleAngle, setNeedleAngle] = useState(0);
-  const [reducedMotion, setReducedMotion] = useState(false);
+  const reducedMotion = useReducedMotion() ?? false;
   const [mounted, setMounted] = useState(false);
   const [clock, setClock] = useState("");
   const [easterEggOpen, setEasterEggOpen] = useState(false);
@@ -23,15 +25,9 @@ export default function Home() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const konamiIndex = useRef(0);
 
-  useEffect(() => setMounted(true), []);
-
-  // Respect prefers-reduced-motion throughout
   useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReducedMotion(mq.matches);
-    const handler = () => setReducedMotion(mq.matches);
-    mq.addEventListener("change", handler);
-    return () => mq.removeEventListener("change", handler);
+    const frame = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   // Live local time
@@ -194,7 +190,7 @@ export default function Home() {
       "perspective(600px) rotateX(0deg) rotateY(0deg) scale(1)";
   };
 
-  const reveal = (delayMs: number) =>
+  const reveal = () =>
     `transition-all duration-700 ease-out ${
       mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
     }`;
@@ -214,7 +210,7 @@ export default function Home() {
         <section className="mx-auto flex min-h-[calc(100dvh-160px)] w-full max-w-5xl flex-col items-center justify-center px-4 py-10 text-center sm:px-6 sm:py-0 lg:px-8">
           {/* Eyebrow + literal compass needle */}
           <div
-            className={`mb-4 sm:mb-5 flex items-center gap-2 sm:gap-3 ${reveal(0)}`}
+            className={`mb-4 sm:mb-5 flex items-center gap-2 sm:gap-3 ${reveal()}`}
             style={revealStyle(0)}
           >
             <div ref={compassRef} className="relative h-5 w-5 sm:h-6 sm:w-6 shrink-0">
@@ -239,7 +235,7 @@ export default function Home() {
 
           {/* Personal intro line */}
           <p
-            className={`mb-2 sm:mb-3 text-xs sm:text-sm md:text-base text-slate-400 ${reveal(60)}`}
+            className={`mb-2 sm:mb-3 text-xs sm:text-sm md:text-base text-slate-400 ${reveal()}`}
             style={revealStyle(60)}
           >
             Hi, I&apos;m <span className="text-white font-semibold">Krishitha</span> — 3rd-year CS
@@ -247,14 +243,14 @@ export default function Home() {
           </p>
 
           <h1
-            className={`mb-4 sm:mb-5 text-[clamp(2.25rem,7vw,4.25rem)] font-bold tracking-tight leading-[1.05] transition-transform duration-300 hover:scale-[1.02] hover:text-cyan-300 ${reveal(120)}`}
+            className={`mb-4 sm:mb-5 text-[clamp(2.25rem,7vw,4.25rem)] font-bold tracking-tight leading-[1.05] transition-transform duration-300 hover:scale-[1.02] hover:text-cyan-300 ${reveal()}`}
             style={revealStyle(120)}
           >
             Quest-Log
           </h1>
 
           <p
-            className={`mx-auto mb-5 sm:mb-6 max-w-md sm:max-w-xl text-center text-sm sm:text-base leading-6 sm:leading-7 text-slate-400 ${reveal(190)}`}
+            className={`mx-auto mb-5 sm:mb-6 max-w-md sm:max-w-xl text-center text-sm sm:text-base leading-6 sm:leading-7 text-slate-400 ${reveal()}`}
             style={revealStyle(190)}
           >
             A working record of what I&apos;m building, learning and investigating
@@ -262,21 +258,21 @@ export default function Home() {
 
           {/* Interactive terminal */}
           <div
-            className={`mb-6 sm:mb-7 w-full max-w-md sm:max-w-lg ${reveal(260)}`}
+            className={`mb-6 sm:mb-7 w-full max-w-md sm:max-w-lg ${reveal()}`}
             style={revealStyle(260)}
           >
             <Terminal />
           </div>
 
           <div
-            className={`flex flex-col items-center gap-2.5 sm:gap-3 w-full sm:w-auto sm:flex-row sm:justify-center px-2 sm:px-0 ${reveal(330)}`}
+            className={`flex flex-col items-center gap-2.5 sm:gap-3 w-full sm:w-auto sm:flex-row sm:justify-center px-2 sm:px-0 ${reveal()}`}
             style={revealStyle(330)}
           >
             <a
               href="/projects"
               onMouseMove={handleTilt}
               onMouseLeave={resetTilt}
-              className="w-full sm:w-auto rounded-full bg-cyan-500 px-5 sm:px-6 py-2.5 sm:py-3 text-sm sm:text-base font-semibold text-black transition-colors duration-300 hover:bg-cyan-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+              className="w-full sm:w-auto rounded-full bg-cyan-500 px-5 sm:px-6 py-2.5 sm:py-3 text-sm sm:text-base font-semibold text-black transition-colors duration-300 hover:bg-cyan-400 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
               style={{ transition: "transform 0.15s ease, background-color 0.3s ease" }}
             >
               View projects
@@ -285,7 +281,7 @@ export default function Home() {
               href="/journal"
               onMouseMove={handleTilt}
               onMouseLeave={resetTilt}
-              className="w-full sm:w-auto rounded-full border border-slate-700 px-5 sm:px-6 py-2.5 sm:py-3 text-sm sm:text-base font-semibold text-white transition-colors duration-300 hover:border-amber-300 hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+              className="w-full sm:w-auto rounded-full border border-slate-700 px-5 sm:px-6 py-2.5 sm:py-3 text-sm sm:text-base font-semibold text-white transition-colors duration-300 hover:border-amber-300 hover:text-amber-300 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
               style={{ transition: "transform 0.15s ease, border-color 0.3s ease, color 0.3s ease" }}
             >
               Read journal
@@ -293,7 +289,7 @@ export default function Home() {
           </div>
 
           <div
-            className={`mt-7 sm:mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4 font-mono text-[10px] sm:text-[11px] text-slate-400 ${reveal(400)}`}
+            className={`mt-7 sm:mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4 font-mono text-[10px] sm:text-[11px] text-slate-400 ${reveal()}`}
             style={revealStyle(400)}
           >
             <span className="flex items-center gap-1.5 text-slate-300">
@@ -308,6 +304,7 @@ export default function Home() {
             <span className="text-slate-300">{clock || "--:--"} IST</span>
           </div>
         </section>
+        <VelocityPreview />
       </main>
 
       {/* Konami code reward: detective badge unlock */}

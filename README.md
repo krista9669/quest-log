@@ -23,6 +23,7 @@ The portfolio treats every project, experiment and lesson as another quest compl
 ## Features
 
 - Interactive terminal-inspired landing page
+- Playable Velocity 3D racing game embedded on the home page
 - Real-time notification center
 - Project showcase with detailed descriptions, including a Big Data & Data Engineering section
 - Developer journal documenting experiments and learning
@@ -41,6 +42,7 @@ The portfolio treats every project, experiment and lesson as another quest compl
 - Tailwind CSS
 - Framer Motion
 - React Icons
+- Three.js and Vite for Velocity
 - Nodemailer
 - Vercel
 
@@ -50,8 +52,10 @@ The portfolio treats every project, experiment and lesson as another quest compl
 
 ```text
 quest-log/
+├── games/
+│   └── velocity/          # Velocity game source
 ├── public/
-│   └── assets
+│   └── velocity/          # Generated game build (gitignored)
 │
 ├── src/
 │   ├── app/
@@ -111,6 +115,8 @@ Open
 ```
 http://localhost:3000
 ```
+
+The development and production scripts build Velocity into `public/velocity` automatically. On the home page, scroll to the embedded game, choose a car and circuit, then use **W/A/S/D**, the arrow keys, and **Space** to drive and drift.
 
 Use the links in the About page’s **Get in touch** section to reach me by email, GitHub, or LinkedIn.
 

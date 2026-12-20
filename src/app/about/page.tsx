@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useReducedMotion } from "framer-motion";
 import PageHeader from "@/components/PageHeader";
 import { ChevronDown, ExternalLink } from "lucide-react";
 import { FaJava } from "react-icons/fa";
@@ -31,19 +32,9 @@ import {
 import { VscVscode } from "react-icons/vsc";
 
 const PROJECTS = {
-  cardioTwin: {
-    name: "CardioTwin",
-    url: "https://github.com/krista9669/CardioTwin",
-  },
-  cv: { name: "CV", url: "https://github.com/krista9669/CV" },
-  f1: { name: "F1", url: "https://github.com/krista9669/F1" },
   questLog: {
     name: "quest-log",
     url: "https://github.com/krista9669/quest-log",
-  },
-  regulus: {
-    name: "regulus-vscode-theme",
-    url: "https://github.com/krista9669/regulus-vscode-theme",
   },
   gitForensics: {
     name: "git-repository-forensics",
@@ -53,21 +44,17 @@ const PROJECTS = {
     name: "pose-to-cloth-prediction",
     url: "https://github.com/krista9669/pose-to-cloth-prediction",
   },
-  syntaxParser: {
-    name: "python-syntax-parser",
-    url: "https://github.com/krista9669/python-syntax-parser",
-  },
-  mlBasics: {
-    name: "ML_basics",
-    url: "https://github.com/krista9669/ML_basics",
-  },
-  vcs: {
-    name: "PES2UG24CS234-pes-vcs",
-    url: "https://github.com/krista9669/PES2UG24CS234-pes-vcs",
+  velocity: {
+    name: "velocity",
+    url: "https://github.com/krista9669/velocity",
   },
   electronicsInventory: {
     name: "Electronics Store Inventory Management System",
-    url: "https://github.com/ElectronicsStore-ManagementSystem/Team-9-Electronics-Store-Inventory-Management-System",
+    url: "https://github.com/krista9669/Electronics-Store-Inventory-Management-System",
+  },
+  distributedSearch: {
+    name: "distributed-search-engine",
+    url: "https://github.com/krista9669/distributed-search-engine",
   },
 };
 
@@ -79,10 +66,8 @@ const SKILLS = [
     category: "Languages",
     projects: [
       PROJECTS.poseToCloth,
-      PROJECTS.syntaxParser,
-      PROJECTS.mlBasics,
-      PROJECTS.f1,
       PROJECTS.electronicsInventory,
+      PROJECTS.distributedSearch,
     ],
   },
   {
@@ -90,7 +75,7 @@ const SKILLS = [
     name: "C",
     color: "#A8B9CC",
     category: "Languages",
-    projects: [PROJECTS.vcs],
+    projects: [],
   },
   {
     icon: SiCplusplus,
@@ -111,7 +96,7 @@ const SKILLS = [
     name: "JavaScript",
     color: "#F7DF1E",
     category: "Languages",
-    projects: [],
+    projects: [PROJECTS.velocity],
   },
   {
     icon: SiTypescript,
@@ -139,7 +124,7 @@ const SKILLS = [
     name: "HTML",
     color: "#E34F26",
     category: "Web",
-    projects: [PROJECTS.cardioTwin],
+    projects: [PROJECTS.velocity],
   },
   {
     icon: SiCss,
@@ -160,28 +145,28 @@ const SKILLS = [
     name: "Pandas",
     color: "#150458",
     category: "Data & ML",
-    projects: [PROJECTS.f1],
+    projects: [PROJECTS.distributedSearch],
   },
   {
     icon: SiPlotly,
     name: "Plotly",
     color: "#FF6F00",
     category: "Data & ML",
-    projects: [PROJECTS.f1],
+    projects: [],
   },
   {
     icon: SiJupyter,
     name: "Jupyter Notebook",
     color: "#F37626",
     category: "Data & ML",
-    projects: [PROJECTS.cv],
+    projects: [PROJECTS.poseToCloth],
   },
   {
     icon: SiOpencv,
     name: "Computer Vision",
     color: "#33A4DC",
     category: "Data & ML",
-    projects: [PROJECTS.cv, PROJECTS.poseToCloth],
+    projects: [PROJECTS.poseToCloth],
   },
   {
     icon: SiPostgresql,
@@ -230,7 +215,7 @@ const SKILLS = [
     name: "VS Code",
     color: "#007ACC",
     category: "Tools",
-    projects: [PROJECTS.regulus],
+    projects: [],
   },
   {
     icon: SiFigma,
@@ -251,65 +236,64 @@ const CATEGORIES = [
 ];
 
 const INTERESTS = [
+  "Git Repository Analytics",
   "Machine Learning",
+  "Distributed Systems",
+  "Python Parsing",
+  "VS Code Themes",
   "Web Development",
-  "AI Agents",
-  "Data Analytics",
-  "Database Management",
-  "Big Data",
 ];
 
 const FUN_FACT =
-  "I often fall in love with a project name before I know what the project will become. Quest Log started that way and grew into a place to document what I build, learn, and discover along the way.";
+  "I usually fall in love with a project name before I figure out what the project is. Quest Log was no different. It eventually became a record of my journey. ";
 
 const TYPEWRITER_TEXT = "Hi, I'm Krishitha";
 const CONTACT_EMAIL = "krishithaaaa@gmail.com";
 
 function useTypewriter(text: string, enabled: boolean, speedMs = 55) {
-  const [displayed, setDisplayed] = useState(enabled ? "" : text);
-  const [done, setDone] = useState(!enabled);
+  const [displayed, setDisplayed] = useState("");
+  const [done, setDone] = useState(false);
 
   useEffect(() => {
-    if (!enabled) {
-      setDisplayed(text);
-      setDone(true);
-      return;
-    }
+    if (!enabled) return;
 
-    setDisplayed("");
-    setDone(false);
     let i = 0;
-    const interval = setInterval(() => {
-      i += 1;
-      setDisplayed(text.slice(0, i));
-      if (i >= text.length) {
-        clearInterval(interval);
-        setDone(true);
-      }
-    }, speedMs);
+    let interval: ReturnType<typeof setInterval> | undefined;
+    const frame = requestAnimationFrame(() => {
+      setDisplayed("");
+      setDone(false);
+      interval = setInterval(() => {
+        i += 1;
+        setDisplayed(text.slice(0, i));
+        if (i >= text.length) {
+          if (interval) clearInterval(interval);
+          setDone(true);
+        }
+      }, speedMs);
+    });
 
-    return () => clearInterval(interval);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [enabled, text]);
+    return () => {
+      cancelAnimationFrame(frame);
+      if (interval) clearInterval(interval);
+    };
+  }, [enabled, speedMs, text]);
 
-  return { displayed, done };
+  return {
+    displayed: enabled ? displayed : text,
+    done: !enabled || done,
+  };
 }
 
 export default function AboutPage() {
   const [mounted, setMounted] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
+  const reducedMotion = useReducedMotion() ?? false;
   const [showFunFact, setShowFunFact] = useState(false);
   const [activeCategory, setActiveCategory] = useState("All");
   const [activeSkill, setActiveSkill] = useState<string | null>(null);
 
-  useEffect(() => setMounted(true), []);
-
   useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReducedMotion(mq.matches);
-    const handler = () => setReducedMotion(mq.matches);
-    mq.addEventListener("change", handler);
-    return () => mq.removeEventListener("change", handler);
+    const frame = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   const { displayed: typedGreeting, done: typingDone } = useTypewriter(
@@ -317,7 +301,7 @@ export default function AboutPage() {
     mounted && !reducedMotion
   );
 
-  const reveal = (delayMs: number) =>
+  const reveal = () =>
     `transition-all duration-700 ease-out ${
       mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
     }`;
@@ -351,7 +335,7 @@ export default function AboutPage() {
     <div className="min-h-screen text-white">
       <main className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
         <section
-          className={`mb-8 sm:mb-10 rounded-[2rem] border border-slate-700 bg-slate-950/85 p-5 sm:p-8 shadow-2xl shadow-cyan-500/10 ring-1 ring-slate-700/60 ${reveal(0)}`}
+          className={`mb-8 sm:mb-10 rounded-4xl border border-slate-700 bg-slate-950/85 p-5 sm:p-8 shadow-2xl shadow-cyan-500/10 ring-1 ring-slate-700/60 ${reveal()}`}
           style={revealStyle(0)}
         >
           <PageHeader
@@ -366,23 +350,22 @@ export default function AboutPage() {
               {!typingDone && (
                 <span
                   aria-hidden
-                  className="ml-0.5 inline-block h-[1.1em] w-[2px] -translate-y-[1px] animate-pulse bg-cyan-300 align-middle"
+                  className="ml-0.5 inline-block h-[1.1em] w-0.5 -translate-y-px animate-pulse bg-cyan-300 align-middle"
                 />
               )}
             </h2>
             <div className="space-y-3 text-sm sm:text-base leading-6 sm:leading-7 text-slate-300">
               <p>
-                I&apos;m a third-year CSE student at PES University who learns
-                best by building. My work spans Git repository analytics,
-                machine-learning experiments, Formula 1 data visualizations,
-                and web development, using languages including Python,
-                TypeScript, C, and HTML.
+                I&apos;m a 3rd-year CSE student at PES University who learns by
+                building. My pinned work spans Git repository analytics,
+                distributed search, machine-learning experiments, 3D web games
+                and software engineering across Python, JavaScript, TypeScript,
+                C and HTML.
               </p>
               <p>
-                I enjoy understanding how software works by building things
-                hands-on—from tools that analyze Git history and parse Python
-                syntax to cloth-prediction experiments and a VS Code theme
-                designed for focused coding.
+                I enjoy understanding how software works hands-on from database
+                and graph analytics to distributed indexing and PageRank,
+                pose-to-cloth prediction and interactive 3D experiences.
               </p>
             </div>
 
@@ -419,14 +402,14 @@ export default function AboutPage() {
             onMouseMove={handleTilt}
             onMouseLeave={resetTilt}
             style={{ ...revealStyle(80), transition: "transform 0.15s ease" }}
-            className={`rounded-[1.75rem] border border-slate-700 bg-gradient-to-br from-slate-900/90 to-slate-950/90 p-5 sm:p-6 shadow-xl shadow-cyan-500/5 will-change-transform ${reveal(80)}`}
+            className={`rounded-[1.75rem] border border-slate-700 bg-linear-to-br from-slate-900/90 to-slate-950/90 p-5 sm:p-6 shadow-xl shadow-cyan-500/5 will-change-transform ${reveal()}`}
           >
             <h2 className="mb-2.5 text-lg sm:text-xl font-semibold text-white">
               Current Quest
             </h2>
             <p className="text-sm sm:text-base leading-6 sm:leading-7 text-slate-300">
-              Bringing together web development, data engineering, and machine
-              learning while strengthening my software engineering foundations.
+              Exploring web development, Git analytics, machine learning and
+              data visualization through the projects I build.
             </p>
           </article>
 
@@ -434,27 +417,27 @@ export default function AboutPage() {
             onMouseMove={handleTilt}
             onMouseLeave={resetTilt}
             style={{ ...revealStyle(140), transition: "transform 0.15s ease" }}
-            className={`rounded-[1.75rem] border border-slate-700 bg-gradient-to-br from-slate-900/90 to-slate-950/90 p-5 sm:p-6 shadow-xl shadow-cyan-500/5 will-change-transform ${reveal(140)}`}
+            className={`rounded-[1.75rem] border border-slate-700 bg-linear-to-br from-slate-900/90 to-slate-950/90 p-5 sm:p-6 shadow-xl shadow-cyan-500/5 will-change-transform ${reveal()}`}
           >
             <h2 className="mb-2.5 text-lg sm:text-xl font-semibold text-white">
               Current Objective
             </h2>
             <p className="text-sm sm:text-base leading-6 sm:leading-7 text-slate-300">
-              Keep taking ideas from exploration to working software, and share
-              what I learn along the way.
+              Keep turning curiosity into projects, from cloth-prediction
+              experiments to practical tools for exploring Git history.
             </p>
           </article>
         </div>
 
         <section
-          className={`mt-8 sm:mt-10 rounded-[2rem] border border-slate-700 bg-slate-950/85 p-5 sm:p-8 shadow-xl shadow-slate-950/20 ${reveal(200)}`}
+          className={`mt-8 sm:mt-10 rounded-4xl border border-slate-700 bg-slate-950/85 p-5 sm:p-8 shadow-xl shadow-slate-950/20 ${reveal()}`}
           style={revealStyle(200)}
         >
           <h2 className="text-xl sm:text-2xl font-semibold text-white">
             Interests
           </h2>
           <div className="mt-5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-            {INTERESTS.map((interest, i) => (
+            {INTERESTS.map((interest) => (
               <div
                 key={interest}
                 onMouseMove={handleTilt}
@@ -469,7 +452,7 @@ export default function AboutPage() {
         </section>
 
         <section
-          className={`mt-8 sm:mt-10 rounded-[2rem] border border-slate-700 bg-slate-950/85 p-5 sm:p-8 shadow-2xl shadow-slate-950/20 ${reveal(260)}`}
+          className={`mt-8 sm:mt-10 rounded-4xl border border-slate-700 bg-slate-950/85 p-5 sm:p-8 shadow-2xl shadow-slate-950/20 ${reveal()}`}
           style={revealStyle(260)}
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -538,13 +521,6 @@ export default function AboutPage() {
                     <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-slate-300">
                       {skill.name}
                     </p>
-                    {hasProjects && (
-                      <ChevronDown
-                        className={`h-3 w-3 text-slate-500 transition-transform duration-300 ${
-                          isOpen ? "rotate-180" : "rotate-0"
-                        }`}
-                      />
-                    )}
                   </div>
 
                   {hasProjects && (
@@ -579,7 +555,7 @@ export default function AboutPage() {
 
         <section
           id="contact"
-          className={`mt-8 sm:mt-10 rounded-[2rem] border border-slate-700 bg-slate-950/85 p-5 sm:p-8 shadow-2xl shadow-cyan-500/10 ${reveal(320)}`}
+          className={`mt-8 sm:mt-10 rounded-4xl border border-slate-700 bg-slate-950/85 p-5 sm:p-8 shadow-2xl shadow-cyan-500/10 ${reveal()}`}
           style={revealStyle(320)}
         >
           <div className="grid gap-6 sm:grid-cols-[1fr_auto] sm:items-center">
@@ -598,7 +574,7 @@ export default function AboutPage() {
             <div className="flex flex-wrap gap-3">
               <a
                 href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Let's connect")}`}
-                className="inline-flex items-center justify-center rounded-full bg-cyan-400 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-cyan-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+                className="inline-flex items-center justify-center rounded-full bg-cyan-400 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-cyan-300 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
               >
                 Email me
               </a>

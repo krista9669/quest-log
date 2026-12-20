@@ -1,12 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   BookOpen,
   Brain,
   Aperture,
-  BookMarked,
   GitPullRequest,
   Terminal as TerminalIcon,
   Code2,
@@ -24,19 +23,19 @@ const NOTIFICATIONS: NotificationItem[] = [
   {
     icon: BookOpen,
     title: "Journal",
-    description: "Published notes on Diffusion Transformers",
+    description: "Documenting distributed systems and AI experiments",
     timestamp: "Today",
   },
   {
     icon: Brain,
-    title: "Learning",
-    description: "Exploring Vision Transformers",
+    title: "Building",
+    description: "Exploring repository intelligence and graph analytics",
     timestamp: "Currently",
   },
   {
     icon: Aperture,
-    title: "OpenCV",
-    description: "Improved contour detection pipeline",
+    title: "Machine Learning",
+    description: "Experimenting with pose-to-cloth prediction",
     timestamp: "Yesterday",
   },
   {
@@ -54,8 +53,8 @@ const NOTIFICATIONS: NotificationItem[] = [
   {
     icon: Code2,
     title: "Projects",
-    description: "Working on my Lyra programming language",
-    timestamp: "In progress",
+    description: "Six projects pinned on GitHub",
+    timestamp: "Pinned",
   },
 ];
 
@@ -78,7 +77,7 @@ function pickNextIndex(last: number | null) {
 }
 
 export default function NotificationCenter() {
-  const [reducedMotion, setReducedMotion] = useState(false);
+  const reducedMotion = useReducedMotion() ?? false;
   const [currentIndex, setCurrentIndex] = useState<number | null>(null);
   const [pinned, setPinned] = useState(false);
 
@@ -91,14 +90,6 @@ export default function NotificationCenter() {
   useEffect(() => {
     pinnedRef.current = pinned;
   }, [pinned]);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReducedMotion(mq.matches);
-    const handler = () => setReducedMotion(mq.matches);
-    mq.addEventListener("change", handler);
-    return () => mq.removeEventListener("change", handler);
-  }, []);
 
   // Mount once: wire up the show/hide/schedule cycle via hoisted function
   // declarations so they can reference each other, and stash the latest
@@ -200,7 +191,7 @@ export default function NotificationCenter() {
           >
             <div className="flex items-start gap-2 sm:gap-2.5">
               <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-800/80 text-slate-300 sm:h-7 sm:w-7">
-                <Icon className="h-3.5 w-3.5 sm:h-[14px] sm:w-[14px]" strokeWidth={1.75} />
+                <Icon className="h-3.5 w-3.5" strokeWidth={1.75} />
               </span>
               <div className="min-w-0 flex-1 text-left">
                 <p className="text-[11px] font-semibold text-white sm:text-[13px]">

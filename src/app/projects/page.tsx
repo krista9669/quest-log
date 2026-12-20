@@ -11,57 +11,56 @@ import {
   useTransform,
 } from "framer-motion";
 import PageHeader from "@/components/PageHeader";
-import DataEngineeringSection from "@/components/DataEngineeringSection";
 
 const projects = [
+  {
+    name: "git-repository-forensics",
+    description:
+      "A database-driven Git repository intelligence platform for change coupling, developer activity, code hotspots, ownership analysis and reviewer recommendations.",
+    tags: ["TypeScript", "PostgreSQL", "Neo4j", "Redis", "Next.js"],
+    url: "https://github.com/krista9669/git-repository-forensics",
+  },
   {
     name: "pose-to-cloth-prediction",
     description:
       "Machine learning-based pose-to-cloth prediction using neural networks, PCA, ReLU and Adam for fast, interactive garment deformation.",
-    tags: ["Python"],
+    tags: ["Python", "Machine Learning", "PCA", "Neural Networks"],
     url: "https://github.com/krista9669/pose-to-cloth-prediction",
   },
   {
-    name: "quest-log",
+    name: "velocity",
     description:
-      "A collection of my projects, experiences, and side quests as I continue learning, building, and exploring new ideas.",
-    tags: ["TypeScript"],
-    url: "https://github.com/krista9669/quest-log",
-  },
-  {
-    name: "CardioTwin",
-    description:
-      "A health-focused project built with HTML.",
-    tags: ["HTML"],
-    url: "https://github.com/krista9669/CardioTwin",
-  },
-  {
-    name: "CV",
-    description:
-      "Computer vision projects and experiments in Jupyter Notebook.",
-    tags: ["Jupyter Notebook"],
-    url: "https://github.com/krista9669/CV",
-  },
-  {
-    name: "F1",
-    description:
-      "Data analytics and visualization of Formula 1 race results and championship standings.",
-    tags: ["Python"],
-    url: "https://github.com/krista9669/F1",
+      "A 3D low-poly browser racing game with custom vehicles, arcade physics, drifting, dynamic cameras, race timing and procedural circuits.",
+    tags: ["JavaScript", "Three.js", "Vite", "Web Audio"],
+    url: "https://github.com/krista9669/velocity",
   },
   {
     name: "Electronics Store Inventory Management System",
     description:
-      "A software engineering project for an electronics store inventory management system, with inventory management, reporting, a dashboard, authentication and security.",
-    tags: ["Python"],
-    url: "https://github.com/ElectronicsStore-ManagementSystem/Team-9-Electronics-Store-Inventory-Management-System",
+      "A team software engineering project for inventory management, reporting, dashboards, authentication, security and automated testing.",
+    tags: ["Python", "Software Engineering", "Inventory", "Testing"],
+    url: "https://github.com/krista9669/Electronics-Store-Inventory-Management-System",
+  },
+  {
+    name: "distributed-search-engine",
+    description:
+      "A four-node distributed search system using HDFS, Spark, Iceberg and a FastAPI/React serving tier with BM25 and PageRank ranking.",
+    tags: ["Python", "Spark", "HDFS", "Iceberg", "FastAPI", "React"],
+    url: "https://github.com/krista9669/distributed-search-engine",
+  },
+  {
+    name: "quest-log",
+    description:
+      "A collection of projects, experiences and side quests, built as an interactive Next.js portfolio for documenting what I learn and create.",
+    tags: ["TypeScript", "Next.js", "React", "Tailwind CSS"],
+    url: "https://github.com/krista9669/quest-log",
   },
 ];
 
 const highlights = [
-  "Exploring AI, Computer Vision and Web Development",
-  "Contributing to open source projects",
-  "Turning curiosity into projects and ideas into reality",
+  "Repository analytics and database systems",
+  "Distributed data processing and search",
+  "Machine learning and 3D web experiences",
 ];
 
 function ProjectCard({ project }: { project: (typeof projects)[number] }) {
@@ -176,12 +175,12 @@ export default function ProjectsPage() {
   return (
     <div className="min-h-screen text-white">
       <main className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
-        <section className="mb-8 sm:mb-10 rounded-[2rem] border border-slate-700 bg-slate-950/85 p-6 sm:p-8 shadow-2xl shadow-cyan-500/10 ring-1 ring-slate-700/60">
+        <section className="mb-8 sm:mb-10 rounded-4xl border border-slate-700 bg-slate-950/85 p-6 sm:p-8 shadow-2xl shadow-cyan-500/10 ring-1 ring-slate-700/60">
           <PageHeader
             className="mb-6 sm:mb-8"
             eyebrow="What I've built"
             title="Projects"
-            description="A selection of projects from my GitHub profile, focused on computer vision, machine learning, data analysis and practical web development."
+            description="The six projects pinned on my GitHub profile, spanning repository intelligence, distributed systems, machine learning, 3D web development and software engineering."
           />
           <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
             {highlights.map((item) => (
@@ -195,7 +194,7 @@ export default function ProjectsPage() {
           </div>
         </section>
 
-        <section className="mt-8 sm:mt-10 rounded-[2rem] border border-slate-700 bg-slate-950/85 p-6 sm:p-8 shadow-2xl shadow-slate-950/20">
+        <section className="mt-8 sm:mt-10 rounded-4xl border border-slate-700 bg-slate-950/85 p-6 sm:p-8 shadow-2xl shadow-slate-950/20">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <h2 className="text-xl sm:text-2xl font-semibold text-white">
               Project Gallery
@@ -216,8 +215,6 @@ export default function ProjectsPage() {
             ))}
           </div>
         </section>
-
-        <DataEngineeringSection />
       </main>
     </div>
   );
