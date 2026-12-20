@@ -23,6 +23,20 @@ type JournalEntry = {
 
 const journalEntries: JournalEntry[] = [
   {
+    id: "pose-to-cloth",
+    date: "December 20, 2026",
+    title: "From Pose to Cloth: Predicting Garment Deformation",
+    excerpt:
+      "I explored how body-pose input can drive garment deformation while keeping predictions fast enough for an interactive experience.",
+    remainder:
+      "The pose-to-cloth project combines a neural network with PCA-based shape representation, ReLU activations, and Adam optimization to predict garment deformation from a pose.",
+    tags: ["Machine Learning", "Pose Estimation", "PCA", "Neural Networks"],
+    link: {
+      label: "View Pose-to-Cloth Prediction",
+      url: "https://github.com/krista9669/pose-to-cloth-prediction",
+    },
+  },
+  {
     id: "distributed-search",
     date: "November 12, 2026",
     title: "Building Search Across a Distributed Data Pipeline",
